@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Deep Himalayan pine */
+  --color-pine-50: #eff7f5;
+  --color-pine-100: #d9ece8;
+  --color-pine-200: #b3d8d1;
+  --color-pine-500: #23867f;
+  --color-pine-600: #1a6c67;
+  --color-pine-700: #145652;
+  --color-pine-800: #0f4441;
+  --color-pine-900: #0b3432;
+  --color-pine-950: #062321;
+
+  /* Temple saffron */
+  --color-saffron-50: #fff6ea;
+  --color-saffron-100: #fde8cb;
+  --color-saffron-300: #f9bd6c;
+  --color-saffron-400: #f5a23c;
+  --color-saffron-500: #ee8515;
+  --color-saffron-600: #d26b08;
+  --color-saffron-700: #a9530a;
+
+  /* Warm paper neutrals */
+  --color-cream: #fbf7f0;
+  --color-sand: #f2e9da;
+  --color-line: #e4d9c6;
+  --color-ink: #15211f;
+  --color-muted: #55635f;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Contour-line texture used on dark bands: a nod to mountain maps. */
+.contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M-20 330c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 290c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 250c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 210c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 170c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 130c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3Cpath d='M-20 370c80-60 130-10 210-50s110-120 200-110 150 70 230 30'/%3E%3C/svg%3E");
+  background-size: 600px 400px;
+}
+
+/* Native accordion polish */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

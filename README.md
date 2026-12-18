@@ -10,6 +10,14 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
+## Styles
+
+Tailwind source is `src/styles/tailwind.css`. It is compiled into
+`src/app/globals.css`, which is committed on purpose: the hosting server may not
+be able to run the Tailwind compiler, and then the committed file is used.
+`npm run dev` keeps it updated automatically. Do not edit `globals.css` by hand,
+and commit it together with your other changes.
+
 ## Edit content
 
 - `src/lib/site.ts` – phone, email, address, site URL
@@ -32,6 +40,9 @@ npm run dev      # http://localhost:3000
    | Output directory | `.next`         |
 
 4. Connect the domain `mountainmilesholiday.com` and enable SSL.
+
+The build uses webpack (`next build --webpack`) because Hostinger's servers
+cannot load the native Turbopack compiler.
 
 No environment variables are required. `npm start` listens on the `PORT`
 that the host provides. Every push to the deployed branch can redeploy the site.

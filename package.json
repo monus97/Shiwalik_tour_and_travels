@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "css": "tailwindcss -i src/styles/tailwind.css -o src/app/globals.css --minify",
+    "dev": "tailwindcss -i src/styles/tailwind.css -o src/app/globals.css --watch & next dev --webpack",
+    "build": "(tailwindcss -i src/styles/tailwind.css -o src/app/globals.css --minify || echo 'Tailwind CLI unavailable, using committed globals.css') && next build --webpack",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/cli": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
